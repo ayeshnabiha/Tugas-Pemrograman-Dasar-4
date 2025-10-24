@@ -1,0 +1,53 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+double distance(double x1, double x2, double y1, double y2)
+{
+    double result = sqrt(pow(x2 - x1, 2) + pow(y2 - y1, 2));
+    return result;
+}
+
+double radius(double x1, double x2, double y1, double y2)
+{
+    double result = distance(x1, x2, y1, y2);
+    return result;
+}
+
+double circumference(double x1, double x2, double y1, double y2)
+{
+    double phi = 3.1416;
+    double result = 2 * phi * radius(x1, x2, y1, y2);
+    return result;
+}
+
+double area(double x1, double x2, double y1, double y2)
+{
+    double phi = 3.1416;
+    double result = pow(radius(x1, x2, y1, y2), 2) * phi;
+    return result;
+}
+
+int main()
+{
+    double x1, y1, x2, y2;
+
+    cout << "Enter the coordinate of the first point   : ";
+    cin >> x1 >> y1;
+    cout << "Enter the coordinate of the second point  : ";
+    cin >> x2 >> y2;
+
+    double jarak = distance(x1, x2, y1, y2);
+    double jarijari = radius(x1, x2, y1, y2);
+    double keliling = circumference(x1, x2, y1, y2);
+    double luas = area(x1, x2, y1, y2);
+
+    cout << "\n============= Calculation =============" << endl;
+    cout << "The distance between the two points is : " << jarak << endl;
+    cout << "Thus we have the radius between the center and the point on the circle is : " << jarijari << endl;
+    cout << "The circumference of the circle is : " << keliling << endl;
+    cout << "The area of the circle is : " << luas << endl;
+    cout << "=======================================" << endl;
+
+    return 0;
+}
